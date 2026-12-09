@@ -1,10 +1,8 @@
-
 from sentence_transformers import SentenceTransformer
 from chunker import chunk_documents
 
 # Load the embedding model
 model = SentenceTransformer("all-MiniLM-L6-v2")
-
 
 def generate_embeddings(chunks):
     texts = [chunk["content"] for chunk in chunks]

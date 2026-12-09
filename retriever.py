@@ -30,7 +30,12 @@ def search_documents(question, top_k=3):
 
 
 # Test the search
-results = search_documents("How many days of annual leave do I get?")
+if __name__ == "__main__":
+    results = search_documents(
+        "I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",
+        top_k=8
+    )
 
-for result in results:
-    print(result["doc_id"], result["section"], result["score"])
+    for result in results:
+        print("\n", result["doc_id"], result["section"])
+        print(result["content"])
